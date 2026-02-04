@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('partials/_header_scripts') %>
+</head>
+
+<body>
+
+  <%- include('partials/_navigation') %>
+
+  <header class="masthead" style="background-image: url('img/contact-bg.jpg')">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 col-md-10 mx-auto">
+          <div class="page-heading">
+            <h1>Add New Post</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-md-10 mx-auto">
+        <form action="/posts" method="POST" novalidate>
+          <div class="control-group">
+            <div class="form-group floating-label-form-group controls">
+              <label>Post Title</label>
+              <input type="text" name="title" class="form-control" placeholder="Title" id="title" required>
+            </div>
+          </div>
+          <div class="control-group">
+            <div class="form-group floating-label-form-group controls">
+              <label>Post Detail</label>
+              <textarea rows="5" name="detail" class="form-control" placeholder="Detail" id="detail" required></textarea>
+            </div>
+          </div>
+          <br>
+          <button type="submit" class="btn btn-primary" id="sendMessageButton">Publish</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <%- include('partials/_footer') %>
+
+</body>
+
+</html>

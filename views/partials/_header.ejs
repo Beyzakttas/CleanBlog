@@ -1,0 +1,24 @@
+<% 
+  // Sayfaya özel arka plan resmi ve başlık ayarları
+  let headerBg = typeof post !== 'undefined' ? '/img/post-bg.jpg' : (typeof title !== 'undefined' && title === 'About' ? '/img/about-bg.jpg' : '/img/home-bg.jpg');
+  let headerTitle = typeof post !== 'undefined' ? post.title : (typeof title !== 'undefined' ? title : 'Clean Blog');
+  let headerSub = typeof post !== 'undefined' ? '' : (typeof title !== 'undefined' ? 'This is what I do.' : 'A Blog Theme by Start Bootstrap');
+%>
+
+<header class="masthead" style="background-image: url('<%= headerBg %>')">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-md-10 mx-auto">
+        <div class="<%= typeof post !== 'undefined' ? 'post-heading' : 'site-heading' %>">
+          <h1><%= headerTitle %></h1>
+          <% if (headerSub) { %>
+            <span class="subheading"><%= headerSub %></span>
+          <% } else if (typeof post !== 'undefined') { %>
+            <span class="meta">Posted on <%= post.dateCreated.toDateString() %></span>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
